@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Model weights — never commit
+*.gguf
+*.safetensors
+*.bin
+*.pt
+models/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+kubeconfig*
+
+# Private working notes
+claude-project-context.md
+claude-project-instructions.txt
+
+# Private planning notes (kept locally only)
+notes/

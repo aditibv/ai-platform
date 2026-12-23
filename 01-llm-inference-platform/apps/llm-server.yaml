@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-server
+  labels:
+    app: llm-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llm-server
+  template:
+    metadata:
+      labels:
+        app: llm-server
+    spec:
+      nodeSelector:
+        pool: inference
+      containers:
+        - name: llm-server
+          image: ghcr.io/ggml-org/llama.cpp:server
+          args:
+            - "-hf"
+            - "Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M"
+            - "--host"
+            - "0.0.0.0"
+            - "--port"
+            - "8080"
+            - "--metrics"
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: 256Mi
+            limits:
+              memory: 1536Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-server
+spec:
+  selector:
+    app: llm-server
+  ports:
+    - port: 8080
+      targetPort: 8080
