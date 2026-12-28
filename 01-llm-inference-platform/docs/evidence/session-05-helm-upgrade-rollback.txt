@@ -1,0 +1,8 @@
+REVISION	UPDATED                 	STATUS    	CHART           	APP VERSION     	DESCRIPTION                                  
+1       	Sun Dec 27 19:38:43 2026	superseded	llm-server-0.1.0	llama.cpp-server	Install complete                             
+2       	Sun Dec 27 19:45:53 2026	superseded	llm-server-0.1.0	llama.cpp-server	Upgrade complete                             
+3       	Sun Dec 27 19:46:46 2026	superseded	llm-server-0.1.0	llama.cpp-server	Upgrade complete                             
+4       	Sun Dec 27 19:47:12 2026	superseded	llm-server-0.1.0	llama.cpp-server	Rollback to 2                                
+5       	Sun Dec 27 19:49:42 2026	failed    	llm-server-0.1.0	llama.cpp-server	Upgrade "llm-server" failed: context canceled
+6       	Sun Dec 27 19:50:36 2026	superseded	llm-server-0.1.0	llama.cpp-server	Rollback to 4                                
+7       	Sun Dec 27 19:51:14 2026	deployed  	llm-server-0.1.0	llama.cpp-server	Upgrade complete                             
