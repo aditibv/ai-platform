@@ -1,0 +1,36 @@
+# Settings for the llm-server chart.
+# Fixed in templates (not configurable): --host 0.0.0.0, port 8080, --metrics, /health probe.
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/ggml-org/llama.cpp
+  tag: server
+  # Set to "sha256:..." to pin the exact image (recommended). Empty = use the tag.
+  digest: ""
+
+model:
+  # Hugging Face repo and quantization, passed to llama-server -hf
+  hfRepo: "Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M"
+
+# From D-002: limit covers startup peak (~1,172 MiB); request ~ steady state (~712 MiB)
+resources:
+  requests:
+    memory: 768Mi
+  limits:
+    memory: 1536Mi
+
+# From D-001: run only on the inference pool, and tolerate its taint
+nodeSelector:
+  pool: inference
+tolerations:
+  - key: dedicated
+    operator: Equal
+    value: inference
+    effect: NoSchedule
+
+# From D-003: keep the downloaded model on a volume so restarts don't re-download it
+modelCache:
+  enabled: true
+  size: 2Gi
+  storageClassName: standard   # kind's default (local-path provisioner)

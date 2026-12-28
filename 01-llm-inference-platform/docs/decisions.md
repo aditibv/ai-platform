@@ -78,3 +78,24 @@ come up sooner). It is the simplest change that fixes the failure I observed.
 inference node but not with several. The first start still needs internet. A regulated
 environment with no internet would need the model pre-loaded from an internal, verified
 source (links to model signing in the supply-chain security project).
+
+
+---
+
+## D-004: Helm chart values — what is configurable (DECIDE 4)
+**Date:** 2026-12-27
+**Context:** The model server moved from a hand-written manifest to a hand-written Helm chart
+(`charts/llm-server`). Each setting had to be either a value or fixed in the template.
+**Options considered:** make almost everything configurable; keep almost everything fixed;
+make configurable only what realistically changes between deployments.
+**Decision:**
+- Values: image (repository, tag, optional digest), model, replicas, memory request/limit,
+  nodeSelector and tolerations, model cache size and storage class.
+- Fixed: `--host 0.0.0.0`, port 8080, `--metrics`, `/health` probes, `Recreate` strategy.
+**Why:** Image, model and memory change together whenever the model changes (D-002 showed
+memory depends on the model). The server flags must agree with each other and with the probes
+and Service, so making them configurable only adds ways to break the pod.
+**Trade-off:** `replicaCount` will conflict with KEDA in week 5 (both would set replicas);
+the chart will need to stop setting it once KEDA manages scaling.
+**Result:** With the model cache volume (D-003), the model loads in 0.15 s after a pod restart
+instead of downloading for ~8.5 s, and the server starts without internet access.

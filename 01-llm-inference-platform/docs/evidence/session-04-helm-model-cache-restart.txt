@@ -1,0 +1,14 @@
+0.00.000.979 I srv  llama_server: initializing ...
+0.00.146.907 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.146.923 E gguf_init_from_file: failed to open GGUF file '' (No such file or directory)
+0.00.147.664 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.149.154 I srv    load_model: loading model 'Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M'
+0.00.247.925 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.530.052 I cmn          init: llama threadpool init, n_threads = 10
+0.00.792.144 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.00.793.920 I srv  server_run_i: model loaded
+0.00.794.016 I srv  server_on_li: listening on http://0.0.0.0:8080
+total 0
+drwxr-xr-x 1 root root 36 Dec 28 00:38 models--Qwen--Qwen2.5-0.5B-Instruct-GGUF
+NAME      	NAMESPACE	REVISION	UPDATED                             	STATUS  	CHART           	APP VERSION     
+llm-server	default  	1       	2026-12-27 19:38:43.542041 -0500 EST	deployed	llm-server-0.1.0	llama.cpp-server
